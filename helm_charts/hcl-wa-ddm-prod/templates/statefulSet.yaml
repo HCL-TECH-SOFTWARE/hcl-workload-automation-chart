@@ -127,9 +127,9 @@ spec:
         readinessProbe:
           exec:
             command:
-            - /opt/wautils/wa_probe.sh
-            - server
-            - readiness
+              - /opt/wautils/wa_probe.sh
+              - server
+              - readiness
           initialDelaySeconds: 480
           failureThreshold: 30
           periodSeconds: 60
