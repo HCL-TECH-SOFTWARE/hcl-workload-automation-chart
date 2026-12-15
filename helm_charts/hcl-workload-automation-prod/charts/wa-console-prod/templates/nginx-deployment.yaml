@@ -35,7 +35,7 @@ spec:
             capabilities:
               drop:
               - ALL 
-          image: "hclcr.io/wa/hcl-workload-automation-packages:10.2.8.00.20260727"
+          image: "hclcr.io/wa/hcl-workload-automation-packages:10.2.9.00.20261204"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
             - name: http
