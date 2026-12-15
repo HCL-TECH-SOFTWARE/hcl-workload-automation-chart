@@ -1,0 +1,229 @@
+# *******************************************************************************
+# Licensed Materials - Property of HCL
+# (c) Copyright HCL Technologies Ltd. 2023. All Rights Reserved.
+#
+# Note to U.S. Government Users Restricted Rights:
+# Use, duplication or disclosure restricted by GSA ADP Schedule
+# *******************************************************************************
+global:
+  license: notaccepted
+  serviceAccountName: wauser
+  aidaEngineLogLevel: "INFO"
+  redisPwdSecretName: "redis-pwd-secret"
+  defaultShardCount: 1
+  defaultReplicaCount: 0
+aida-ad:
+  image:
+    repository: hclcr.io/wa/hcl-aida-ad
+    tag: 10.2.9.00.20261204
+    pullPolicy: Always
+  serviceAccount:
+    create: false
+    annotations: {}
+    name: ""
+  resources:
+    limits:
+      cpu: 2
+      memory: 8Gi
+    requests:
+      cpu: 0.5
+      memory: 1Gi
+  autoscaling:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 10
+    targetMemoryUtilizationPercentage: 80
+    webConcurrency: 2
+    pastMillis: 86400000
+    toleranceMillis: 240000
+    minimumSeverityForMail: "high"
+    host_ip: ""
+aida-es:
+  image:
+    repository: "opensearchproject/opensearch"
+    tag: "2.3.0"
+    pullPolicy: Always
+  serviceAccount:
+    create: false
+    annotations: {}
+    name: ""
+  persistence:
+    # Determine whether to use Persistent Volumes for the pods
+    enabled: true
+    # Determine whether to use Storage Classes to dynamically create Persistent Volumes for the pods
+    useDynamicProvisioning: true
+    #
+    # Settings for the pod Persistent Volume Claims,
+    # which each pod uses for data
+    dataPVC:
+      # Name of the Storage Class to use. If no Storage Class is used, leave an empty string
+      storageClassName: ""
+      # If your not using dynamic provisioning, you can use selectors to
+      # refine the binding process. You cannot specify a selector if you are using dynamic provisioning!
+      selector:
+        label: ""
+        value: ""
+      # Minimum size of the Persistent Volume
+      size: 10Gi
+  resources:
+    limits:
+      cpu: 4
+      memory: 8Gi
+    requests:
+      cpu: 0.5
+      memory: 1Gi
+aida-exporter:
+  waHostName: ""
+  waPort: 31116
+  httpAuthUsername: "wauser"
+  httpAuthPasswordSecretName: wa-pwd-secret
+  maximumDaysOfOlderPredictions: 14
+  maximumDaysOfOlderData: 400
+  resolveAlertsAfterDays: 1
+  image:
+    repository: hclcr.io/wa/hcl-aida-exporter
+    tag: 10.2.9.00.20261204
+    pullPolicy: Always
+  serviceAccount:
+    create: false
+    annotations: {}
+    name: ""
+  resources:
+    limits:
+      cpu: 2
+      memory: 4Gi
+    requests:
+      cpu: 0.5
+      memory: 0.5Gi
+aida-email:
+  smtpServer: "smtp.server.com"
+  smtpPort: "587"
+  senderEmailId: "smtp@server.com"
+  senderEmailPwdSecretName: "email-pwd-secret"
+  recipientMailIds: "mail1@mail.com,mail2@mail.com"
+  image:
+    repository: hclcr.io/wa/hcl-aida-email
+    tag: 10.2.9.00.20261204
+    pullPolicy: Always
+  serviceAccount:
+    create: false
+    annotations: {}
+    name: ""
+  resources:
+    limits:
+      cpu: 1
+      memory: 2Gi
+    requests:
+      cpu: 200m
+      memory: 0.5Gi
+aida-nginx:
+  waConsoleCertSecretName: waconsole-cert-secret
+  image:
+    repository: hclcr.io/wa/hcl-aida-nginx
+    tag: 10.2.9.00.20261204
+    pullPolicy: Always
+  serviceAccount:
+    create: false
+    annotations: {}
+    name: ""
+  routes:
+    enabled: true
+  ingress:
+    hostname:
+    secretName: wa-console-ingress-secret
+  exposeServiceType: LoadBalancer
+  exposeServiceAnnotation:
+    {}
+    #cert-manager.io/issuer: wa-ca-issuer
+    #service.beta.kubernetes.io/aws-load-balancer-backend-protocol: https
+    #service.beta.kubernetes.io/aws-load-balancer-type: "clb"
+    #service.beta.kubernetes.io/aws-load-balancer-type: "nlb"
+    #service.beta.kubernetes.io/aws-load-balancer-internal: "true"
+    #service.beta.kubernetes.io/azure-load-balancer-internal: "true"
+    #networking.gke.io/load-balancer-type: "Internal"
+  resources:
+    limits:
+      cpu: 1
+      memory: 1Gi
+    requests:
+      cpu: 200m
+      memory: 200Mi
+aida-orchestrator:
+  prophetOrchestrator: "{\"schedule\": 1440,\"schedule_alert\": 15}"
+  daysOfPrediction: 1
+  image:
+    repository: hclcr.io/wa/hcl-aida-orchestrator
+    tag: 10.2.9.00.20261204
+    pullPolicy: Always
+  serviceAccount:
+    create: false
+    annotations: {}
+    name: ""
+  resources:
+    limits:
+      cpu: 2
+      memory: 4Gi
+    requests:
+      cpu: 0.5
+      memory: 0.5Gi
+aida-predictor:
+  image:
+    repository: hclcr.io/wa/hcl-aida-predictor
+    tag: 10.2.9.00.20261204
+    pullPolicy: Always
+  serviceAccount:
+    create: false
+    annotations: {}
+    name: ""
+  resources:
+    limits:
+      cpu: 8
+      memory: 16Gi
+    requests:
+      cpu: 1
+      memory: 1Gi
+  autoscaling:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 10
+    targetMemoryUtilizationPercentage: 80
+    webConcurrency: 6
+    model: "neural"
+aida-redis:
+  image:
+    repository: hclcr.io/wa/hcl-aida-redis
+    tag: 10.2.9.00.20261204
+    pullPolicy: Always
+  serviceAccount:
+    create: false
+    annotations: {}
+    name: ""
+  resources:
+    limits:
+      cpu: 1
+      memory: 500Mi
+    requests:
+      cpu: 200m
+      memory: 200Mi
+aida-ui:
+  uiLogLevel: "ERROR:*,INFO:*,-TRACE:*"
+  image:
+    repository: hclcr.io/wa/hcl-aida-ui
+    tag: 10.2.9.00.20261204
+    pullPolicy: Always
+  serviceAccount:
+    create: false
+    annotations: {}
+    name: ""
+  resources:
+    limits:
+      cpu: 1
+      memory: 2Gi
+    requests:
+      cpu: 0.3
+      memory: 0.5Gi
+  autoscaling:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 10
+    targetCPUUtilizationPercentage: 80
