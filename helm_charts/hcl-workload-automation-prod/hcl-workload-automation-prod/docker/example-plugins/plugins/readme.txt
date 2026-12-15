@@ -1,1 +1,0 @@
-Put in this folder your custom plugins!
