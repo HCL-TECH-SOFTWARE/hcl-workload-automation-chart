@@ -90,7 +90,7 @@ waagent:
       selector:
         label: ""
         value: ""
-      size: 2Gi
+      size: 4Gi
       storageClassName: ""
     enabled: true
     useDynamicProvisioning: true
@@ -136,6 +136,14 @@ waconsole:
   enableConsole: true
   enableNginxServer: true
   servicePort: 9443
+  serviceAppProtocol: HTTPS
+  gkeHealthCheckPolicy:
+    enabled: false
+    port: 9443
+    checkIntervalSec: 30
+    timeoutSec: 20
+    logEnabled: false
+    requestPath: /console/login.jsp
   runAsUser: 999
   fsGroupId: 999
   supplementalGroupId:
@@ -277,6 +285,13 @@ waserver:
   issuerKind: "Issuer"
   issuerGroup: ""
   loadBalancerIP: ""
+  serviceAppProtocol: HTTPS
+  gkeHealthCheckPolicy:
+    enabled: false
+    checkIntervalSec: 30
+    timeoutSec: 20
+    logEnabled: false
+    requestPath: /twsd/
   enableServer: true
   agentSsl: #used to install agent with AGENT_SSL_PASSWORD secret as tls.sth, if missing
     password: ""
@@ -349,6 +364,7 @@ waserver:
     containerDebug: false
     enableSSO: true
     enableSingleInstaceNetwork: false
+    #serviceDomain: "" to be activated if using a custom service domain or want to default to pod hostname
     adminGroup:
     createPlan: true
     dateFormat: MM/DD/YYYY
@@ -446,6 +462,7 @@ wafileproxy:
   issuerKind: "Issuer"
   issuerGroup: ""
   loadBalancerIP: ""
+  serviceAppProtocol: HTTPS
   enableFileProxy: false
   replicaCount: 1
   image:

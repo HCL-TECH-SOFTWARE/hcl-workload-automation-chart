@@ -4,6 +4,13 @@
 #
 # * Trademark of HCL Technologies Limited
 ####################################################################
+serviceAppProtocol: HTTPS
+gkeHealthCheckPolicy:
+  enabled: false
+  checkIntervalSec: 30
+  timeoutSec: 20
+  logEnabled: false
+  requestPath: /twsd/
 global:
   # set to "accept" to accept the license
   license: "not accepted"

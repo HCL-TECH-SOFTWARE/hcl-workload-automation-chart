@@ -5,6 +5,14 @@
 # * Trademark of HCL Technologies Limited
 ####################################################################
 enableNginxServer: true
+serviceAppProtocol: HTTPS
+gkeHealthCheckPolicy:
+  enabled: false
+  port: 9443
+  checkIntervalSec: 30
+  timeoutSec: 20
+  logEnabled: false
+  requestPath: /console/login.jsp
 global:
   # set to "accept" to accept the license
   license: "not accepted"

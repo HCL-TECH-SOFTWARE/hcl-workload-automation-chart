@@ -15,6 +15,7 @@ image:
 nameOverride: ""
 fullnameOverride: ""
 pwdSecretName: wa-pwd-secret-fp
+serviceAppProtocol: HTTPS
 fileProxy:
   certSecretName: wa-fileproxy-cert
   useCustomizedCert: false
